@@ -1,0 +1,27 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css"></link>
+    </head>
+    <body>
+        <h2>enter your task below</h2>
+        <input id="input" placeholder="Type your task"><button onclick="add()">add</button>
+        <ul id="list"></ul>
+        <script>
+            var ul=document.getElementById("list");
+            var input=document.getElementById("input");
+            function add(){
+                if (input.value.trim()===""){
+                    alert("Please type a task first!");
+                    return;
+                }
+                var listitem=document.createElement("li");
+                listitem.innerHTML=input.value + "<button onclick='deleteitem(event)'>delete</button>";
+                ul.append(listitem);
+                input.value="";
+            }
+            function deleteitem(event){
+                event.target.parentElement.remove();
+            }
+        </script>
+    </body>
+</html>
